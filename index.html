@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pencatatan Pengeluaran</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="summary-panel" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Catatan harian</p>
+          <h1 id="app-title">Pencatatan Pengeluaran</h1>
+          <p class="subtitle">Kelola pengeluaran sederhana dalam Rupiah.</p>
+        </div>
+
+        <div class="total-box" aria-live="polite">
+          <span>Total Pengeluaran</span>
+          <strong id="totalAmount">Rp0</strong>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <form class="expense-form" id="expenseForm" novalidate>
+          <h2 id="formTitle">Tambah Pengeluaran</h2>
+
+          <label for="description">Keterangan</label>
+          <input
+            type="text"
+            id="description"
+            name="description"
+            placeholder="Contoh: Makan siang"
+            autocomplete="off"
+          />
+
+          <label for="amount">Nominal Rupiah</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            placeholder="Contoh: 25000"
+            min="1"
+            inputmode="numeric"
+          />
+
+          <label for="date">Tanggal</label>
+          <input type="date" id="date" name="date" />
+
+          <p class="error-message" id="errorMessage" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="submit" id="submitButton">Tambah</button>
+            <button type="button" class="secondary-button hidden" id="cancelEditButton">
+              Batal
+            </button>
+          </div>
+        </form>
+
+        <section class="expense-list-panel" aria-labelledby="list-title">
+          <div class="list-header">
+            <h2 id="list-title">Daftar Pengeluaran</h2>
+            <span id="expenseCount">0 item</span>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            Belum ada pengeluaran yang dicatat.
+          </div>
+
+          <ul class="expense-list" id="expenseList"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
